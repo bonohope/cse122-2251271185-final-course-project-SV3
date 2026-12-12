@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bảng điều khiển quản trị StemQuest: người dùng, dự án và hoạt động gần đây.">
+  <title>Tổng quan hệ thống · StemQuest</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('stemquest_theme') === 'dark' ? 'dark' : 'light');</script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script type="module" src="../js/modules/admin-dashboard.js"></script>
+</head>
+<body data-page="admin-dashboard">
+  <div class="app-shell" id="app">
+    <header id="app-header" class="app-header"></header>
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <main class="app-main" id="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Tổng quan hệ thống</h1>
+          <p>Theo dõi hoạt động và hiệu suất nền tảng StemQuest</p>
+        </div>
+        <div class="period-filter">
+          <span class="text-small text-muted" id="period-label" aria-live="polite"></span>
+          <fieldset class="segmented">
+            <legend class="sr-only">Khoảng thời gian thống kê</legend>
+            <label><input type="radio" name="range" value="7"><span>7 ngày</span></label>
+            <label><input type="radio" name="range" value="30" checked><span>30 ngày</span></label>
+            <label><input type="radio" name="range" value="term"><span>Học kỳ hiện tại</span></label>
+          </fieldset>
+        </div>
+      </header>
+
+      <section class="grid-4 section" id="kpi-grid" aria-label="Chỉ số chính"></section>
+
+      <section class="dash-wide section" aria-label="Biểu đồ người dùng">
+        <article class="card">
+          <div class="card-header">
+            <h2>Người dùng mới theo thời gian</h2>
+            <div class="legend" id="growth-legend"></div>
+          </div>
+          <div class="card-body"><div class="chart" id="growth-chart"></div></div>
+        </article>
+        <article class="card">
+          <div class="card-header"><h2>Người dùng theo vai trò</h2></div>
+          <div class="card-body"><div class="donut-layout" id="role-chart"></div></div>
+        </article>
+      </section>
+
+      <section class="dash-wide section" aria-label="Dự án">
+        <article class="card">
+          <div class="card-header">
+            <h2>Dự án theo lĩnh vực STEM</h2>
+            <span class="text-small text-muted">Một dự án liên môn được tính ở mọi lĩnh vực có nhiệm vụ</span>
+          </div>
+          <div class="card-body"><div class="chart" id="subject-chart"></div></div>
+        </article>
+        <article class="card">
+          <div class="card-header"><h2>Dự án STEM nổi bật</h2></div>
+          <div id="featured-projects"></div>
+        </article>
+      </section>
+
+      <section class="dash-wide section" aria-label="Hoạt động và góp ý">
+        <article class="card">
+          <div class="card-header"><h2>Hoạt động gần đây</h2></div>
+          <div id="activity-table"></div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <h2>Góp ý của Khách</h2>
+            <span class="badge badge-pending" id="feedback-count"></span>
+          </div>
+          <div id="pending-feedbacks"></div>
+        </article>
+      </section>
+
+      <section class="grid-2 section" aria-label="Hệ thống">
+        <article class="card">
+          <div class="card-header"><h2>Trạng thái hệ thống</h2></div>
+          <div class="card-body" id="system-status"></div>
+        </article>
+        <article class="card">
+          <div class="card-header"><h2>Thống kê nhanh</h2></div>
+          <div class="card-body" id="quick-stats"></div>
+        </article>
+      </section>
+    </main>
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Xem trước các thử thách STEM bốn bước trên StemQuest.">
+  <title>Khám phá thử thách STEM · StemQuest</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('stemquest_theme') === 'dark' ? 'dark' : 'light');</script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages/visitor.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script type="module" src="../js/modules/visitor.js"></script>
+</head>
+<body data-page="visitor-challenge-preview">
+  <div class="app-shell" id="app">
+    <header id="app-header" class="app-header"></header>
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <main class="app-main" id="main-content">
+      <header class="public-header">
+        <h1>Khám phá thử thách STEM</h1>
+        <p>Đọc trước tình huống, mục tiêu và bốn bước của từng thử thách. Đăng nhập tài khoản Học sinh để làm bài và nhận điểm.</p>
+      </header>
+
+      <div id="challenge-notice"></div>
+      <div id="challenge-layout" class="hidden">
+        <div class="filter-bar">
+          <div class="filter-group" id="challenge-filters" role="group" aria-label="Lọc theo lĩnh vực"></div>
+          <div class="filter-search">
+            <label class="sr-only" for="challenge-search">Tìm thử thách</label>
+            <input type="search" id="challenge-search" class="form-control" placeholder="Tìm theo tên" autocomplete="off">
+          </div>
+          <span class="text-muted text-small" id="challenge-count" aria-live="polite"></span>
+        </div>
+        <div class="challenge-layout">
+          <section class="challenge-list" id="challenge-list" aria-label="Danh sách thử thách"></section>
+          <aside class="card challenge-panel" id="challenge-panel" aria-label="Xem trước thử thách" aria-live="polite"></aside>
+        </div>
+      </div>
+    </main>
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+</body>
+</html>

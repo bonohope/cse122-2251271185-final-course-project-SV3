@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cài đặt tài khoản, giao diện, thông báo và bảo mật trên StemQuest.">
+  <title>Cài đặt · StemQuest</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('stemquest_theme') === 'dark' ? 'dark' : 'light');</script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script type="module" src="../js/modules/profile-settings.js"></script>
+</head>
+<body data-page="settings">
+  <div class="app-shell" id="app">
+    <header id="app-header" class="app-header"></header>
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <main class="app-main" id="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Cài đặt</h1>
+          <p>Tùy chỉnh tài khoản, giao diện và thông báo</p>
+        </div>
+      </header>
+
+      <div class="settings-layout">
+        <nav class="settings-nav" aria-label="Mục cài đặt">
+          <a href="#sec-account">Tài khoản</a>
+          <a href="#sec-appearance">Giao diện</a>
+          <a href="#sec-notify">Thông báo</a>
+          <a href="#sec-security">Bảo mật</a>
+          <a href="#sec-data">Dữ liệu trình diễn</a>
+        </nav>
+
+        <div class="stack">
+          <form class="stack" id="settings-form" novalidate autocomplete="off">
+            <section class="card setting-section" id="sec-account" aria-labelledby="account-title">
+              <div class="setting-intro"><h2 id="account-title">Tài khoản</h2><p>Tên và email hiển thị với giáo viên, bạn học.</p></div>
+              <div class="form-row">
+                <div class="form-group mb-0">
+                  <label for="set-name">Tên hiển thị</label>
+                  <input id="set-name" class="form-control" maxlength="60" disabled aria-describedby="set-name-error">
+                  <div class="form-error" id="set-name-error" aria-live="polite"></div>
+                </div>
+                <div class="form-group mb-0">
+                  <label for="set-email">Email</label>
+                  <input id="set-email" type="email" class="form-control" maxlength="120" disabled aria-describedby="set-email-error">
+                  <div class="form-error" id="set-email-error" aria-live="polite"></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card setting-section" id="sec-appearance" aria-labelledby="appearance-title">
+              <div class="setting-intro"><h2 id="appearance-title">Giao diện</h2><p>Xem trước ngay khi chọn.</p></div>
+              <div>
+                <fieldset class="option-group">
+                  <legend class="form-label">Chủ đề màu</legend>
+                  <div class="option-cards">
+                    <label class="option-card">
+                      <input type="radio" name="theme" value="light">
+                      <span class="theme-preview theme-preview-light" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span>Light Mode</span>
+                    </label>
+                    <label class="option-card">
+                      <input type="radio" name="theme" value="dark">
+                      <span class="theme-preview theme-preview-dark" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span>Dark Mode</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <fieldset class="option-group mt-2">
+                  <legend class="form-label">Cỡ chữ</legend>
+                  <div class="segmented">
+                    <label><input type="radio" name="font-size" value="small"><span>Nhỏ</span></label>
+                    <label><input type="radio" name="font-size" value="medium"><span>Vừa</span></label>
+                    <label><input type="radio" name="font-size" value="large"><span>Lớn</span></label>
+                  </div>
+                </fieldset>
+              </div>
+            </section>
+
+            <section class="card setting-section" id="sec-notify" aria-labelledby="notify-title">
+              <div class="setting-intro"><h2 id="notify-title">Thông báo</h2><p>Lưu trên trình duyệt này.</p></div>
+              <div class="toggle-list">
+                <div class="toggle-row">
+                  <div>
+                    <div class="form-label" id="set-notify-system-label">Thông báo hệ thống</div>
+                    <div class="form-hint">Bảo trì, thay đổi cấu hình chương trình.</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" id="set-notify-system" aria-labelledby="set-notify-system-label"><span class="switch-track"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div>
+                    <div class="form-label" id="set-notify-learning-label">Hoạt động học tập</div>
+                    <div class="form-hint">Bài được chấm, nhiệm vụ và thử thách mới.</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" id="set-notify-learning" aria-labelledby="set-notify-learning-label"><span class="switch-track"></span></label>
+                </div>
+              </div>
+            </section>
+
+            <div class="save-bar">
+              <span class="text-muted text-small" id="set-status" aria-live="polite"></span>
+              <div class="btn-group">
+                <button type="button" class="btn btn-secondary" data-cancel disabled>Hủy</button>
+                <button type="submit" class="btn btn-primary" disabled>Lưu cài đặt</button>
+              </div>
+            </div>
+          </form>
+
+          <section class="card setting-section" id="sec-security" aria-labelledby="security-title">
+            <div class="setting-intro"><h2 id="security-title">Bảo mật</h2><p>Mật khẩu và phiên đăng nhập hiện tại.</p></div>
+            <div>
+              <form id="password-form" novalidate>
+                <div class="form-group">
+                  <label for="pw-current">Mật khẩu hiện tại</label>
+                  <div class="input-affix">
+                    <input id="pw-current" type="password" class="form-control" autocomplete="current-password" aria-describedby="pw-current-error">
+                    <button type="button" class="btn btn-ghost btn-sm" data-toggle-password="pw-current" aria-pressed="false" aria-label="Hiện hoặc ẩn: Mật khẩu hiện tại">Hiện</button>
+                  </div>
+                  <div class="form-error" id="pw-current-error" aria-live="polite"></div>
+                </div>
+                <div class="form-group">
+                  <label for="pw-new">Mật khẩu mới</label>
+                  <div class="input-affix">
+                    <input id="pw-new" type="password" class="form-control" autocomplete="new-password" aria-describedby="pw-new-error">
+                    <button type="button" class="btn btn-ghost btn-sm" data-toggle-password="pw-new" aria-pressed="false" aria-label="Hiện hoặc ẩn: Mật khẩu mới">Hiện</button>
+                  </div>
+                  <div class="pw-meter" id="pw-meter" data-level="" aria-live="polite"><span class="meter-bar"><i></i><i></i><i></i><i></i></span><span class="meter-label form-hint"></span></div>
+                  <div class="form-error" id="pw-new-error" aria-live="polite"></div>
+                </div>
+                <div class="form-group">
+                  <label for="pw-confirm">Nhập lại mật khẩu mới</label>
+                  <div class="input-affix">
+                    <input id="pw-confirm" type="password" class="form-control" autocomplete="new-password" aria-describedby="pw-confirm-error">
+                    <button type="button" class="btn btn-ghost btn-sm" data-toggle-password="pw-confirm" aria-pressed="false" aria-label="Hiện hoặc ẩn: Nhập lại mật khẩu mới">Hiện</button>
+                  </div>
+                  <div class="form-error" id="pw-confirm-error" aria-live="polite"></div>
+                </div>
+                <button type="submit" class="btn btn-secondary">Đổi mật khẩu</button>
+              </form>
+              <hr>
+              <h3>Phiên đăng nhập</h3>
+              <div id="session-info"></div>
+              <button type="button" class="btn btn-secondary mt-2" id="logout-action">Đăng xuất</button>
+            </div>
+          </section>
+
+          <section class="card setting-section" id="sec-data" aria-labelledby="data-title">
+            <div class="setting-intro"><h2 id="data-title">Dữ liệu trình diễn</h2><p>Công cụ cho nhóm khi quay video và kiểm thử.</p></div>
+            <div class="toggle-list">
+                <div class="toggle-row">
+                  <div>
+                    <div class="form-label" id="set-demo-bar-label">Hiện nút DEMO</div>
+                    <div class="form-hint">Nút ở góc trái dưới để đổi nhanh vai trò.</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" id="set-demo-bar" aria-labelledby="set-demo-bar-label"><span class="switch-track"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div>
+                    <div class="form-label">Nguồn dữ liệu</div>
+                    <div class="form-hint" id="api-mode" aria-live="polite"></div>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm" id="api-recheck">Kiểm tra lại</button>
+                </div>
+                <div class="toggle-row">
+                  <div>
+                    <div class="form-label" id="set-force-error-label">Mô phỏng lỗi</div>
+                    <div class="form-hint">Mọi lần tải dữ liệu đều báo lỗi.</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" id="set-force-error" aria-labelledby="set-force-error-label"><span class="switch-track"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div>
+                    <div class="form-label" id="set-force-empty-label">Mô phỏng danh sách rỗng</div>
+                    <div class="form-hint">Mọi danh sách trả về rỗng.</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" id="set-force-empty" aria-labelledby="set-force-empty-label"><span class="switch-track"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div>
+                    <label class="form-label" for="set-delay">Độ trễ mạng</label>
+                    <div class="form-hint">Kéo dài trạng thái đang tải.</div>
+                  </div>
+                  <select id="set-delay" class="form-control select-compact" autocomplete="off">
+                    <option value="0">Không</option>
+                    <option value="800">0,8 giây</option>
+                    <option value="1500">1,5 giây</option>
+                    <option value="3000">3 giây</option>
+                  </select>
+                </div>
+                <div class="toggle-row">
+                  <div>
+                    <div class="form-label">Nạp lại dữ liệu mẫu</div>
+                    <div class="form-hint">Thay dữ liệu trên trình duyệt này, không đổi <code>db.json</code>.</div>
+                  </div>
+                  <button type="button" class="btn btn-danger btn-sm" id="reset-db">Nạp lại</button>
+                </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cấu hình năm học, thử thách, phân môn S-T-E-M và chế độ bảo trì của StemQuest.">
+  <title>Cấu hình chương trình · StemQuest</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('stemquest_theme') === 'dark' ? 'dark' : 'light');</script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script type="module" src="../js/modules/admin-config.js"></script>
+</head>
+<body data-page="admin-program-config">
+  <div class="app-shell" id="app">
+    <header id="app-header" class="app-header"></header>
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <main class="app-main" id="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Cấu hình chương trình</h1>
+          <p>Thiết lập năm học, thử thách và bốn phân môn STEM</p>
+        </div>
+        <a class="btn btn-secondary" href="visitor-stem-overview.html" data-nav="visitor-stem-overview">Xem trang Khách</a>
+      </header>
+
+      <div id="config-status"></div>
+      <form class="section hidden" id="config-form" novalidate>
+        <div class="grid-2">
+          <section class="card" aria-labelledby="year-title">
+            <div class="card-header"><h2 id="year-title">Năm học</h2></div>
+            <div class="card-body">
+              <div class="form-group">
+                <label for="cfg-year">Năm học hiện tại</label>
+                <input id="cfg-year" class="form-control" maxlength="9" placeholder="2026-2027" aria-describedby="cfg-year-error">
+                <div class="form-error" id="cfg-year-error" aria-live="polite"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group mb-0">
+                  <label for="cfg-start">Thời gian bắt đầu</label>
+                  <input id="cfg-start" type="date" class="form-control" aria-describedby="cfg-start-error">
+                  <div class="form-error" id="cfg-start-error" aria-live="polite"></div>
+                </div>
+                <div class="form-group mb-0">
+                  <label for="cfg-end">Thời gian kết thúc</label>
+                  <input id="cfg-end" type="date" class="form-control" aria-describedby="cfg-end-error">
+                  <div class="form-error" id="cfg-end-error" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="challenge-title">
+            <div class="card-header"><h2 id="challenge-title">Thử thách</h2></div>
+            <div class="card-body">
+              <div class="form-group">
+                <label for="cfg-time">Thời gian mặc định (giây)</label>
+                <input id="cfg-time" type="number" min="60" max="3600" step="30" class="form-control" aria-describedby="cfg-time-hint cfg-time-error">
+                <div class="form-hint" id="cfg-time-hint"></div>
+                <div class="form-error" id="cfg-time-error" aria-live="polite"></div>
+              </div>
+              <div class="toggle-list">
+                <div class="toggle-row">
+                  <div>
+                    <div class="form-label">Bật thử thách</div>
+                    <div class="form-hint">Khi tắt, mọi thử thách tạm dừng.</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" id="cfg-challenges"><span class="switch-track"></span><span class="sr-only">Bật thử thách</span></label>
+                </div>
+                <div class="toggle-row">
+                  <div>
+                    <div class="form-label">Cho phép Khách xem trước</div>
+                    <div class="form-hint">Khi tắt, Khách chỉ thấy lời mời đăng nhập.</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" id="cfg-guest"><span class="switch-track"></span><span class="sr-only">Cho phép Khách xem trước thử thách</span></label>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="card mt-2" aria-labelledby="maintenance-title">
+          <div class="card-body">
+            <div class="toggle-row toggle-row-plain">
+              <div>
+                <h2 class="card-title" id="maintenance-title">Chế độ bảo trì</h2>
+                <div class="form-hint">Hiển thị thông báo bảo trì cho Học sinh, Giáo viên và Khách.</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="cfg-maintenance"><span class="switch-track"></span><span class="sr-only">Bật chế độ bảo trì</span></label>
+            </div>
+            <div class="maintenance-banner maintenance-note hidden" id="cfg-maintenance-warning" role="status">
+              Sau khi lưu, mọi người dùng trừ Quản trị viên sẽ thấy cảnh báo bảo trì ở đầu trang. Nên báo trước cho giáo viên.
+            </div>
+          </div>
+        </section>
+
+        <div class="save-bar">
+          <span class="text-muted text-small" id="cfg-dirty" aria-live="polite"></span>
+          <div class="btn-group">
+            <button type="button" class="btn btn-ghost" id="cfg-defaults">Khôi phục mặc định</button>
+            <button type="button" class="btn btn-secondary" data-reset>Hoàn tác</button>
+            <button type="submit" class="btn btn-primary">Lưu cấu hình</button>
+          </div>
+        </div>
+      </form>
+
+      <section class="card section" aria-labelledby="subjects-title">
+        <div class="card-header">
+          <h2 id="subjects-title">Bốn phân môn STEM</h2>
+          <span class="text-muted text-small">Thay đổi ở đây được lưu ngay</span>
+        </div>
+        <div id="subjects-grid"></div>
+      </section>
+
+      <section class="card section" aria-labelledby="badges-title">
+        <div class="card-header">
+          <h2 id="badges-title">Huy hiệu thành tích</h2>
+          <div class="btn-group">
+            <label class="sr-only" for="badge-filter">Lọc huy hiệu</label>
+            <select id="badge-filter" class="form-control select-compact" autocomplete="off">
+              <option value="">Chưa lưu trữ</option>
+              <option value="active">Đang hoạt động</option>
+              <option value="disabled">Đã vô hiệu hóa</option>
+              <option value="archived">Đã lưu trữ</option>
+            </select>
+            <button type="button" class="btn btn-secondary" id="add-badge-btn">Thêm huy hiệu</button>
+          </div>
+        </div>
+        <div id="badges-table"></div>
+      </section>
+    </main>
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+</body>
+</html>
