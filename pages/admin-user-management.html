@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quản lý tài khoản và quyền truy cập trên hệ thống StemQuest.">
+  <title>Quản lý người dùng · StemQuest</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('stemquest_theme') === 'dark' ? 'dark' : 'light');</script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script type="module" src="../js/modules/admin-users.js"></script>
+</head>
+<body data-page="admin-user-management">
+  <div class="app-shell" id="app">
+    <header id="app-header" class="app-header"></header>
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <main class="app-main" id="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Quản lý người dùng</h1>
+          <p>Quản lý tài khoản và quyền truy cập trên hệ thống</p>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary" id="export-users-btn">Xuất CSV</button>
+          <button type="button" class="btn btn-primary" id="add-user-btn">Thêm người dùng</button>
+        </div>
+      </header>
+
+      <section class="grid-4 section" id="user-summary" aria-label="Thống kê tài khoản"></section>
+
+      <section class="card" aria-label="Danh sách người dùng">
+        <div class="toolbar" role="search">
+          <label class="sr-only" for="user-search">Tìm người dùng</label>
+          <input type="search" id="user-search" class="form-control search" placeholder="Tìm theo tên, email hoặc username" autocomplete="off">
+          <label class="sr-only" for="filter-role">Lọc vai trò</label>
+          <select id="filter-role" class="form-control" autocomplete="off">
+            <option value="">Mọi vai trò</option>
+            <option value="student">Học sinh</option>
+            <option value="teacher">Giáo viên</option>
+            <option value="admin">Quản trị viên</option>
+            <option value="guest">Khách</option>
+          </select>
+          <label class="sr-only" for="filter-status">Lọc trạng thái</label>
+          <select id="filter-status" class="form-control" autocomplete="off">
+            <option value="">Mọi trạng thái</option>
+            <option value="active">Đang hoạt động</option>
+            <option value="disabled">Đã vô hiệu hóa</option>
+            <option value="archived">Đã lưu trữ</option>
+          </select>
+          <label class="sr-only" for="user-sort">Sắp xếp</label>
+          <select id="user-sort" class="form-control" autocomplete="off">
+            <option value="createdAt-desc">Mới tham gia trước</option>
+            <option value="createdAt-asc">Tham gia lâu nhất</option>
+            <option value="fullName-asc">Tên A đến Z</option>
+            <option value="fullName-desc">Tên Z đến A</option>
+            <option value="classId-asc">Theo lớp</option>
+          </select>
+        </div>
+        <div class="bulk-bar hidden" id="bulk-bar">
+          <strong id="bulk-count" aria-live="polite"></strong>
+          <div class="btn-group">
+            <button type="button" class="btn btn-secondary btn-sm" data-bulk="restore">Khôi phục</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-bulk="lock">Vô hiệu hóa</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-bulk="archive">Lưu trữ</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-bulk="clear">Bỏ chọn</button>
+          </div>
+        </div>
+        <div id="users-table"></div>
+        <div class="pagination" id="users-pagination"></div>
+      </section>
+    </main>
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Xem và chỉnh sửa hồ sơ cá nhân trên StemQuest.">
+  <title>Hồ sơ cá nhân · StemQuest</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('stemquest_theme') === 'dark' ? 'dark' : 'light');</script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script type="module" src="../js/modules/profile-settings.js"></script>
+</head>
+<body data-page="profile">
+  <div class="app-shell" id="app">
+    <header id="app-header" class="app-header"></header>
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <main class="app-main" id="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Hồ sơ cá nhân</h1>
+          <p>Xem và cập nhật thông tin của bạn</p>
+        </div>
+        <a class="btn btn-secondary" href="settings.html" data-nav="settings">Đổi mật khẩu và cài đặt</a>
+      </header>
+
+      <div class="account-layout section">
+        <section class="card" aria-label="Thông tin người dùng">
+          <div class="card-body" id="profile-card"></div>
+        </section>
+
+        <section class="card" aria-labelledby="info-title">
+          <div class="card-header"><h2 id="info-title">Chỉnh sửa thông tin</h2></div>
+          <form class="card-body" id="info-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pf-fullName">Họ và tên</label>
+                <input id="pf-fullName" class="form-control" maxlength="60" autocomplete="name" disabled aria-describedby="pf-fullName-error">
+                <div class="form-error" id="pf-fullName-error" aria-live="polite"></div>
+              </div>
+              <div class="form-group">
+                <label for="pf-email">Email</label>
+                <input id="pf-email" type="email" class="form-control" maxlength="120" autocomplete="email" disabled aria-describedby="pf-email-error">
+                <div class="form-error" id="pf-email-error" aria-live="polite"></div>
+              </div>
+              <div class="form-group">
+                <label for="pf-phone">Số điện thoại</label>
+                <input id="pf-phone" type="tel" class="form-control" maxlength="14" autocomplete="tel" placeholder="0901 234 567" disabled aria-describedby="pf-phone-error">
+                <div class="form-error" id="pf-phone-error" aria-live="polite"></div>
+              </div>
+              <div class="form-group">
+                <label for="pf-classId">Lớp học</label>
+                <input id="pf-classId" class="form-control" maxlength="5" placeholder="10A1" disabled aria-describedby="pf-classId-error">
+                <div class="form-error" id="pf-classId-error" aria-live="polite"></div>
+              </div>
+            </div>
+            <p class="form-hint">Tên đăng nhập và vai trò do Quản trị viên quản lý.</p>
+            <div class="form-actions">
+              <span class="text-muted text-small form-status" id="pf-status" aria-live="polite"></span>
+              <button type="button" class="btn btn-secondary" data-cancel disabled>Hủy</button>
+              <button type="submit" class="btn btn-primary" disabled>Lưu thay đổi</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="activity-title">
+        <div class="card-header">
+          <h2 id="activity-title">Hoạt động gần đây</h2>
+          <span class="text-muted text-small" id="activity-scope"></span>
+        </div>
+        <div id="profile-activity"></div>
+      </section>
+    </main>
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+</body>
+</html>

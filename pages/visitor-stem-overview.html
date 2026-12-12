@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Khám phá giáo dục STEM tích hợp: Khoa học, Công nghệ, Kỹ thuật, Toán học và các dự án liên môn trên StemQuest.">
+  <title>Khám phá STEM · StemQuest</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('stemquest_theme') === 'dark' ? 'dark' : 'light');</script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages/visitor.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script type="module" src="../js/modules/visitor.js"></script>
+</head>
+<body data-page="visitor-stem-overview">
+  <div class="app-shell" id="app">
+    <header id="app-header" class="app-header"></header>
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <main class="app-main" id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-text">
+          <h1 id="hero-title">Khám phá thế giới STEM cùng StemQuest</h1>
+          <p class="hero-lead">Quan sát một hiện tượng, đo bằng cảm biến, dựng mô hình rồi chứng minh bằng con số. Bốn môn học gặp nhau trong cùng một dự án.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary btn-lg" href="visitor-challenge-preview.html" data-nav="visitor-challenge-preview">Khám phá thử thách</a>
+            <a class="btn btn-secondary btn-lg" id="hero-register" href="register.html" data-nav="register">Đăng ký ngay</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <svg viewBox="0 0 560 440" role="img" aria-labelledby="fig-title">
+            <title id="fig-title">Bản vẽ bộ lọc nước mini, chú thích phần việc của Khoa học, Công nghệ, Kỹ thuật và Toán học</title>
+            <defs>
+              <pattern id="paper" width="20" height="20" patternUnits="userSpaceOnUse"><path class="fig-grid" d="M20 0H0V20"/></pattern>
+              <pattern id="gravel" width="20" height="17" patternUnits="userSpaceOnUse"><circle class="fig-stone" cx="5" cy="5" r="4.5"/><circle class="fig-stone" cx="15" cy="12" r="4.5"/></pattern>
+              <pattern id="sand" width="7" height="7" patternUnits="userSpaceOnUse"><circle class="fig-sand" cx="2" cy="2" r="1"/><circle class="fig-sand" cx="5.5" cy="5" r="1"/></pattern>
+              <pattern id="cotton" width="8" height="8" patternUnits="userSpaceOnUse"><path class="fig-line" d="M0 8L8 0"/></pattern>
+              <clipPath id="bottle"><path d="M220 44V226L264 270V290H296V270L340 226V44Z"/></clipPath>
+            </defs>
+            <rect width="560" height="440" fill="url(#paper)"/>
+            <g clip-path="url(#bottle)">
+              <rect class="fig-paper" x="200" y="30" width="160" height="270"/>
+              <rect class="fig-muddy" x="200" y="66" width="160" height="38"/>
+              <rect x="200" y="104" width="160" height="40" fill="url(#gravel)"/>
+              <rect class="fig-sandbed" x="200" y="144" width="160" height="38"/>
+              <rect x="200" y="144" width="160" height="38" fill="url(#sand)"/>
+              <rect class="fig-coal" x="200" y="182" width="160" height="34"/>
+              <rect x="200" y="216" width="160" height="90" fill="url(#cotton)"/>
+            </g>
+            <path class="fig-outline" d="M220 44V226L264 270V290H296V270L340 226V44"/>
+            <path class="fig-line" d="M220 104H340M220 144H340M220 182H340M220 216H340"/>
+            <path class="fig-drop" d="M280 300c5 7 7 10 7 13a7 7 0 01-14 0c0-3 2-6 7-13z"/>
+            <path class="fig-water" d="M232 372H328V406H232Z"/>
+            <path class="fig-outline" d="M226 334H232V406H328V334H334"/>
+
+            <g style="--c: var(--stem-s)"><path class="fig-lead" d="M154 85H226"/><circle class="fig-dot" cx="230" cy="85" r="5"/>
+              <text class="fig-code" x="24" y="76">S</text><text class="fig-label" x="46" y="76">Khoa học</text><text class="fig-note" x="24" y="98">Vì sao nước đục</text></g>
+            <g style="--c: var(--stem-e)"><path class="fig-lead" d="M154 200H226"/><circle class="fig-dot" cx="230" cy="200" r="5"/>
+              <text class="fig-code" x="24" y="191">E</text><text class="fig-label" x="46" y="191">Kỹ thuật</text><text class="fig-note" x="24" y="213">Xếp lớp vật liệu</text></g>
+            <g style="--c: var(--stem-m)"><path class="fig-lead" d="M352 104H376M352 216H376M364 104V216"/><path class="fig-lead" d="M364 160H398"/>
+              <text class="fig-code" x="410" y="156">M</text><text class="fig-label" x="434" y="156">Toán học</text><text class="fig-note" x="410" y="178">Thể tích từng lớp</text></g>
+            <g style="--c: var(--stem-t)"><path class="fig-lead" d="M300 390V352H398"/><circle class="fig-dot" cx="300" cy="390" r="5"/>
+              <text class="fig-code" x="410" y="348">T</text><text class="fig-label" x="434" y="348">Công nghệ</text><text class="fig-note" x="410" y="370">Đo độ trong</text></g>
+          </svg>
+          <figcaption>Dự án “Bộ lọc nước mini”, lớp 10</figcaption>
+        </figure>
+      </section>
+
+      <section class="band" id="gioi-thieu" aria-labelledby="fields-title">
+        <h2 id="fields-title">Bốn lĩnh vực, mỗi lĩnh vực một góc nhìn</h2>
+        <div class="field-grid">
+          <article class="field-card" data-code="S" style="--field: var(--stem-s)">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h8M15 4v10L6 29a2 2 0 002 3h20a2 2 0 002-3L21 14V4"/><path d="M11 22h14"/></svg>
+            <div><h3>Khoa học</h3><span class="field-en" lang="en">Science</span></div>
+            <p class="field-text">Quan sát hiện tượng tự nhiên, đặt giả thuyết và kiểm chứng bằng thí nghiệm.</p>
+          </article>
+          <article class="field-card" data-code="T" style="--field: var(--stem-t)">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="18" height="18"/><rect x="14" y="14" width="8" height="8"/><path d="M13 9V4M18 9V4M23 9V4M13 32v-5M18 32v-5M23 32v-5M9 13H4M9 18H4M9 23H4M32 13h-5M32 18h-5M32 23h-5"/></svg>
+            <div><h3>Công nghệ</h3><span class="field-en" lang="en">Technology</span></div>
+            <p class="field-text">Dùng công cụ số, cảm biến và lập trình để thu thập dữ liệu.</p>
+          </article>
+          <article class="field-card" data-code="E" style="--field: var(--stem-e)">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 27h30M3 27L10 12h16l7 15M10 12l8 15 8-15"/><path d="M3 27v4M33 27v4"/></svg>
+            <div><h3>Kỹ thuật</h3><span class="field-en" lang="en">Engineering</span></div>
+            <p class="field-text">Thiết kế, chế tạo và thử nghiệm mô hình.</p>
+          </article>
+          <article class="field-card" data-code="M" style="--field: var(--stem-m)">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v27h27"/><path d="M9 27C14 27 15 9 20 9s5 9 11 9"/></svg>
+            <div><h3>Toán học</h3><span class="field-en" lang="en">Mathematics</span></div>
+            <p class="field-text">Đo đạc, tính toán và phân tích số liệu.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="band diagram-band" aria-labelledby="diagram-title">
+        <div>
+          <h2 id="diagram-title">Các môn nối với nhau thế nào?</h2>
+          <p class="text-muted">Chọn một môn trên sơ đồ để xem nó hỗ trợ ba môn còn lại ra sao.</p>
+          <div id="subject-detail" aria-live="polite"></div>
+        </div>
+        <svg id="stem-diagram" class="stem-diagram" viewBox="0 0 480 360" role="group" aria-label="Sơ đồ 4 phân môn STEM nối với nhau">
+          <g>
+            <line class="stem-edge" data-a="S" data-b="T" x1="110" y1="80" x2="370" y2="80"/>
+            <line class="stem-edge" data-a="S" data-b="E" x1="110" y1="80" x2="110" y2="260"/>
+            <line class="stem-edge" data-a="S" data-b="M" x1="110" y1="80" x2="370" y2="260"/>
+            <line class="stem-edge" data-a="T" data-b="E" x1="370" y1="80" x2="110" y2="260"/>
+            <line class="stem-edge" data-a="T" data-b="M" x1="370" y1="80" x2="370" y2="260"/>
+            <line class="stem-edge" data-a="E" data-b="M" x1="110" y1="260" x2="370" y2="260"/>
+          </g>
+          <g class="stem-core" aria-hidden="true"><rect x="185" y="148" width="110" height="44" rx="3"/><text x="240" y="175" text-anchor="middle">Dự án</text></g>
+          <g class="stem-node" data-code="S" tabindex="0" role="button" aria-pressed="false" aria-label="Khoa học" style="--node-color: var(--stem-s)"><circle cx="110" cy="80" r="40"/><text x="110" y="90" text-anchor="middle" class="stem-node-code">S</text><text x="110" y="30" text-anchor="middle" class="stem-node-name">Khoa học</text></g>
+          <g class="stem-node" data-code="T" tabindex="0" role="button" aria-pressed="false" aria-label="Công nghệ" style="--node-color: var(--stem-t)"><circle cx="370" cy="80" r="40"/><text x="370" y="90" text-anchor="middle" class="stem-node-code">T</text><text x="370" y="30" text-anchor="middle" class="stem-node-name">Công nghệ</text></g>
+          <g class="stem-node" data-code="E" tabindex="0" role="button" aria-pressed="false" aria-label="Kỹ thuật" style="--node-color: var(--stem-e)"><circle cx="110" cy="260" r="40"/><text x="110" y="270" text-anchor="middle" class="stem-node-code">E</text><text x="110" y="324" text-anchor="middle" class="stem-node-name">Kỹ thuật</text></g>
+          <g class="stem-node" data-code="M" tabindex="0" role="button" aria-pressed="false" aria-label="Toán học" style="--node-color: var(--stem-m)"><circle cx="370" cy="260" r="40"/><text x="370" y="270" text-anchor="middle" class="stem-node-code">M</text><text x="370" y="324" text-anchor="middle" class="stem-node-name">Toán học</text></g>
+        </svg>
+      </section>
+
+      <section class="band" aria-labelledby="process-title">
+        <h2 id="process-title">Một thử thách đi qua bốn bước</h2>
+        <ol class="process-steps">
+          <li><h3>Quan sát</h3><p>Ghi lại hiện tượng và đặt câu hỏi vì sao.</p></li>
+          <li><h3>Giả thuyết</h3><p>Dự đoán nguyên nhân từ kiến thức đã học.</p></li>
+          <li><h3>Thực hiện</h3><p>Thí nghiệm, đo đạc hoặc chế tạo mô hình.</p></li>
+          <li><h3>Kết luận</h3><p>Dùng số liệu để xác nhận hay bác bỏ dự đoán.</p></li>
+        </ol>
+      </section>
+
+      <section class="band" aria-labelledby="projects-title">
+        <h2 id="projects-title">Dự án STEM nổi bật</h2>
+        <div id="featured-projects"></div>
+      </section>
+
+      <section class="band cta-band" aria-labelledby="cta-title">
+        <div>
+          <h2 id="cta-title">Có ý tưởng cho dự án tiếp theo?</h2>
+          <p>Phụ huynh, học sinh và giáo viên đều có thể đề xuất chủ đề mới.</p>
+        </div>
+        <a class="btn btn-primary btn-lg" href="visitor-topic-feedback.html" data-nav="visitor-topic-feedback">Gửi phản hồi</a>
+      </section>
+    </main>
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+</body>
+</html>
