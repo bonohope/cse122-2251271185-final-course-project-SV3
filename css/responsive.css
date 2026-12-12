@@ -1,0 +1,236 @@
+/* =====================================================================
+   StemQuest — css/responsive.css
+   Breakpoint chuẩn: Laptop (> 1024px, mặc định) · Tablet (<= 1024px)
+                     Mobile (<= 768px) · Mobile nhỏ (<= 420px)
+
+   CẤU TRÚC TỆP — mỗi người CHỈ sửa trong vùng của mình để tránh xung đột Git:
+     VÙNG CHUNG — khung app-shell, lưới, bảng, modal, toast (SV3 điều phối)
+     VÙNG SV1   — index, login, 403, 404, student-* (4 trang)
+     VÙNG SV2   — register, forgot-password, notifications, teacher-* (5 trang)
+     VÙNG SV3   — profile, settings, visitor-* (3 trang), admin-* (3 trang)
+
+   Quy ước:
+     - Mỗi vùng dùng lại đúng 3 mốc @media ở trên, không tạo mốc mới.
+     - Selector trong vùng riêng nên bắt đầu bằng class của trang/thành phần
+       của mình (VD: .arena-..., .grading-..., .feedback-layout) để không
+       đè lên trang của người khác.
+     - Tệp này được nạp SAU style.css và css/pages/*.css.
+   ===================================================================== */
+
+
+/* #####################################################################
+   VÙNG CHUNG — Khung ứng dụng & component dùng chung (SV3 điều phối)
+   Muốn sửa vùng này: báo trên nhóm chat trước.
+   ##################################################################### */
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  :root { --sidebar-w: 220px; }
+
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-ruled.grid-4 > *:nth-child(2n) { border-right: 0; }
+  .grid-ruled.grid-4 > *:nth-child(-n+2) { border-bottom: 1px solid var(--border-color); }
+
+  .header-nav { display: none; }
+  .app-main { padding: 1.25rem; }
+
+  /* Trang Khách không có sidebar cố định: menu header chuyển vào drawer */
+  .app-shell.no-sidebar .icon-btn.menu-toggle { display: inline-grid; }
+  .app-shell.no-sidebar .app-sidebar {
+    display: block;
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 120;
+    width: min(280px, 84vw); height: 100vh;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  .app-shell.sidebar-open .app-sidebar { transform: translateX(0); visibility: visible; }
+  .app-shell.no-sidebar.sidebar-open .app-sidebar { transform: translateX(0); visibility: visible; }
+  .app-shell.sidebar-open .sidebar-backdrop {
+    display: block;
+    position: fixed; inset: 0; z-index: 110;
+    background: rgba(17, 18, 20, 0.5);
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  html { font-size: 14.5px; }
+
+  .app-shell,
+  .app-shell.no-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--header-h) 1fr auto;
+    grid-template-areas: "header" "main" "footer";
+  }
+
+  .icon-btn.menu-toggle { display: inline-grid; }
+  .breadcrumb { display: none; }
+  .app-header { padding: 0 0.75rem; gap: 0.5rem; }
+  .user-chip .user-name { display: none; }
+
+  /* Sidebar dạng drawer */
+  .app-sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 120;
+    width: min(280px, 84vw); height: 100vh;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease, visibility 0.2s;
+    box-shadow: var(--shadow-pop);
+    padding-top: 1.25rem;
+  }
+  .app-shell.sidebar-open .app-sidebar { transform: translateX(0); visibility: visible; }
+
+  .app-main { padding: 1rem 0.85rem; }
+  .page-header { align-items: flex-start; }
+  h1 { font-size: 1.45rem; }
+
+  .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-ruled.grid-2 > *, .grid-ruled.grid-3 > * { border-right: 0; border-bottom: 1px solid var(--border-color); }
+  .grid-ruled.grid-2 > *:last-child, .grid-ruled.grid-3 > *:last-child { border-bottom: 0; }
+  .form-row { grid-template-columns: minmax(0, 1fr); }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  .kv dd { margin-bottom: 0.5rem; }
+
+  .toolbar .form-control, .toolbar .btn { flex: 1 1 100%; width: 100%; }
+
+  /* Bảng chuyển thành thẻ xếp chồng: mỗi ô hiển thị nhãn cột qua data-label */
+  .data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+  .data-table tr {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .data-table tbody tr:last-child { border-bottom: 0; }
+  .data-table td {
+    display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 0.5rem;
+    padding: 0.3rem 0; border: 0; text-align: left;
+  }
+  .data-table td::before {
+    content: attr(data-label);
+    font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+  .data-table td:not([data-label])::before { content: none; }
+  .data-table td:not([data-label]) { grid-template-columns: minmax(0, 1fr); }
+  .data-table .cell-actions { justify-content: flex-start; }
+  .data-table .col-actions { text-align: left; }
+
+  .modal-overlay { align-items: flex-end; padding: 0; }
+  .modal-box { max-height: 92vh; border-radius: var(--radius) var(--radius) 0 0; }
+
+  .toast-container { right: 0.5rem; left: 0.5rem; bottom: 0.5rem; width: auto; }
+  .demo-bar { left: 0.5rem; bottom: 0.5rem; }
+  .demo-bar-panel { width: min(300px, calc(100vw - 1rem)); }
+  .app-footer { flex-direction: column; padding-bottom: 3.5rem; }
+  .footer-columns { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+}
+
+/* ---------- Mobile nhỏ ---------- */
+@media (max-width: 420px) {
+  .grid-4 { grid-template-columns: minmax(0, 1fr); }
+  .grid-ruled.grid-4 > * { border-right: 0; border-bottom: 1px solid var(--border-color); }
+  .grid-ruled.grid-4 > *:last-child { border-bottom: 0; }
+}
+
+
+/* #####################################################################
+   VÙNG SV1 — Học sinh & Điều hướng lõi
+   Trang: index, login, 403, 404, student-dashboard, student-challenge-arena,
+          student-project, student-submission
+   ##################################################################### */
+
+/* ---------- SV1 · Tablet ---------- */
+@media (max-width: 1024px) {
+  /* SV1 viết tại đây */
+}
+
+/* ---------- SV1 · Mobile ---------- */
+@media (max-width: 768px) {
+  /* SV1 viết tại đây */
+}
+
+/* ---------- SV1 · Mobile nhỏ ---------- */
+@media (max-width: 420px) {
+  /* SV1 viết tại đây */
+}
+
+
+/* #####################################################################
+   VÙNG SV2 — Giáo viên, Xác thực & Bảng xếp hạng
+   Trang: register, forgot-password, notifications, teacher-dashboard,
+          teacher-project-design, teacher-challenge-manage, teacher-grading,
+          teacher-leaderboard
+   ##################################################################### */
+
+/* ---------- SV2 · Tablet ---------- */
+@media (max-width: 1024px) {
+  /* SV2 viết tại đây */
+}
+
+/* ---------- SV2 · Mobile ---------- */
+@media (max-width: 768px) {
+  /* SV2 viết tại đây */
+}
+
+/* ---------- SV2 · Mobile nhỏ ---------- */
+@media (max-width: 420px) {
+  /* SV2 viết tại đây */
+}
+
+
+/* #####################################################################
+   VÙNG SV3 — Quản trị viên, Khách & Hồ sơ
+   Trang: profile, settings, visitor-stem-overview, visitor-challenge-preview,
+          visitor-topic-feedback, admin-dashboard, admin-user-management,
+          admin-program-config
+   ##################################################################### */
+
+/* ---------- SV3 · Tablet ---------- */
+@media (max-width: 1024px) {
+  /* Khách */
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 1.5rem 0 2.5rem; }
+  .hero-figure { max-width: 620px; }
+  .field-grid, .process-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .diagram-band { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .challenge-layout { grid-template-columns: minmax(0, 1fr); }
+  .challenge-panel { position: static; }
+  .feedback-layout { grid-template-columns: minmax(0, 1fr); }
+
+  /* Quản trị & tài khoản */
+  .dash-wide, .account-layout, .settings-layout { grid-template-columns: minmax(0, 1fr); }
+  .donut-layout { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2rem; }
+  .donut-layout > [class^="state-"] { grid-column: 1 / -1; }
+  .settings-nav { position: static; display: flex; flex-wrap: wrap; border-left: 0; border-bottom: 1px solid var(--border-color); }
+}
+
+/* ---------- SV3 · Mobile ---------- */
+@media (max-width: 768px) {
+  /* Khách */
+  .hero h1 { font-size: 2.1rem; }
+  .band { padding: 2rem 0; }
+  .band > h2, .band > div > h2 { font-size: 1.4rem; }
+  .public-header h1 { font-size: 1.7rem; }
+  .link-list li { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  .filter-search { width: 100%; margin-left: 0; }
+
+  /* Quản trị & tài khoản */
+  .subject-grid, .setting-section { grid-template-columns: minmax(0, 1fr); }
+  .cell-desc { max-width: none; }
+  .data-table .col-check { width: 100%; }
+  .data-table td { align-items: center; }
+  .data-table td > .badge, .data-table td > .role-tag { justify-self: start; }
+  .save-bar { position: static; }
+  .segmented span { padding: 0.4rem 0.7rem; }
+}
+
+/* ---------- SV3 · Mobile nhỏ ---------- */
+@media (max-width: 420px) {
+  .field-grid, .process-steps, .challenge-list { grid-template-columns: minmax(0, 1fr); }
+  .donut-layout { grid-template-columns: minmax(0, 1fr); }
+  .rating { flex-direction: column; }
+  .rating legend { float: left; }
+  .rating span, .rating label:first-of-type span, .rating label:last-of-type span { margin: -1px 0 0; border-radius: 0; }
+}
